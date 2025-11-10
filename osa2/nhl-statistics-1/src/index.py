@@ -1,8 +1,11 @@
+from player_reader import PlayerReader
 from statistics_service import StatisticsService
 
 
 def main():
-    stats = StatisticsService()
+    reader = PlayerReader(url="https://studies.cs.helsinki.fi/nhlstats/2023-24/players.txt")
+    stats = StatisticsService(reader)
+
     philadelphia_flyers_players = stats.team("PHI")
     top_scorers = stats.top(10)
 

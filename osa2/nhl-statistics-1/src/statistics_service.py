@@ -1,11 +1,7 @@
 from player_reader import PlayerReader
 
-
-
-class StatisticsService:
-    def __init__(self):
-        reader = PlayerReader()
-
+class StatisticsService():
+    def __init__(self, reader: PlayerReader):
         self._players = reader.get_players()
 
     def search(self, name):
@@ -24,7 +20,7 @@ class StatisticsService:
         return list(players_of_team)
 
     def top(self, how_many):
-        # metodin käyttämä apufufunktio voidaan määritellä näin
+        # metodin käyttämä apufunktio voidaan määritellä näin
         def sort_by_points(player):
             return player.points
 
@@ -34,10 +30,8 @@ class StatisticsService:
             key=sort_by_points
         )
 
-        result = []
-        i = 0
-        while i <= how_many:
-            result.append(sorted_players[i])
-            i += 1
+        # Palauta korkeintaan how_many pelaajaa (ei indeksi-out-of-range -virheitä)
+        if how_many <= 0:
+            return []
 
-        return result
+        return sorted_players[:how_many]
