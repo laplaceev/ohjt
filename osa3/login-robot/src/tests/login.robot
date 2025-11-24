@@ -12,6 +12,7 @@ Login With Incorrect Password
 Login With Nonexistent Username
     Input Credentials  jalle  kalle
     Output Should Contain  Invalid username or password
+
 *** Keywords ***
 Create User And Input Login Command
     Create User  kalle  kalle123
